@@ -300,8 +300,8 @@
                     body: formData
                 });
 
-                alert('Manuscript submitted successfully!');
                 document.getElementById('uploadForm').reset();
+                window.location.href = 'submitted.html';
             } catch (error) {
                 alert('An error occurred. Please try again.');
                 console.error(error);

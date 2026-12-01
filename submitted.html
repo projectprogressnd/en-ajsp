@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manuscript Submitted | Academic Journal of Science and Progress</title>
+    <!-- favicon.ico -->
+    <link rel="icon" type="image/x-icon" href="https://en.ajsp.uz/images/favicon.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="https://en.ajsp.uz/images/favicon.ico">
+    <!-- Fonts and site styles -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://en.ajsp.uz/css/all.min.css">
+    <link rel="stylesheet" href="https://en.ajsp.uz/style.css">
+
+    <!-- Google tag (gtag.js) & Conversion -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18602176401"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'AW-18602176401');
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18602176401/0Z50CICym8MdEJHfmqZF'
+        });
+    </script>
+
+    <style>
+        /* === MAIL DISPATCH & INBOX ARRIVAL ANIMATIONS === */
+        .confirmation-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            padding: 40px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bg-ambient-glow {
+            position: absolute;
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(2, 132, 199, 0.13) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatGlow 8s ease-in-out infinite alternate;
+        }
+
+        body.dark-theme .bg-ambient-glow {
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.09) 0%, transparent 70%);
+        }
+
+        .status-card {
+            max-width: 780px;
+            width: 100%;
+            text-align: center;
+            padding: 50px 40px;
+            position: relative;
+            z-index: 2;
+            animation: cardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            color: var(--accent-cyan);
+            margin-bottom: 24px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            animation: pulseRing 2s infinite;
+        }
+
+        /* === MAIL FLIGHT TO INBOX SCENE === */
+        .mail-scene {
+            position: relative;
+            max-width: 520px;
+            height: 118px;
+            margin: 0 auto 28px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .endpoint-node {
+            position: relative;
+            z-index: 3;
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            background: var(--bg-light);
+            border: 1.5px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: var(--primary-navy);
+            box-shadow: var(--glow-shadow);
+        }
+
+        .endpoint-node i {
+            font-size: 1.35rem;
+            color: var(--accent-cyan);
+        }
+
+        .endpoint-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .inbox-node {
+            animation: inboxReceivePulse 3.6s ease-in-out infinite;
+        }
+
+        .flight-track {
+            position: relative;
+            flex: 1;
+            height: 2px;
+            margin: 0 12px;
+            background: linear-gradient(
+                90deg,
+                rgba(2, 132, 199, 0.2),
+                rgba(2, 132, 199, 0.65),
+                rgba(2, 132, 199, 0.2)
+            );
+        }
+
+        body.dark-theme .flight-track {
+            background: linear-gradient(
+                90deg,
+                rgba(0, 242, 254, 0.2),
+                rgba(0, 242, 254, 0.75),
+                rgba(0, 242, 254, 0.2)
+            );
+        }
+
+        .flight-spark {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 56px;
+            height: 3px;
+            transform: translateY(-50%);
+            background: linear-gradient(90deg, transparent, var(--accent-cyan));
+            border-radius: 999px;
+            animation: sparkTrail 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+
+        .flying-envelope {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--accent-cyan);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+            z-index: 4;
+            animation: envelopeFlyToInbox 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+
+        body.dark-theme .flying-envelope {
+            color: #070d19;
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.45);
+        }
+
+        .inbox-badge-pop {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #10b981;
+            color: #ffffff;
+            font-size: 0.72rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.45);
+            animation: badgePop 3.6s ease-in-out infinite;
+        }
+
+        .status-title {
+            font-size: 2rem;
+            color: var(--primary-navy);
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .status-desc {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 620px;
+            margin: 0 auto 32px;
+            line-height: 1.6;
+        }
+
+        .progress-section {
+            max-width: 540px;
+            margin: 0 auto 35px;
+            text-align: left;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-navy);
+            margin-bottom: 8px;
+        }
+
+        .progress-header span:last-child {
+            color: var(--accent-cyan);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #0284c7, #38bdf8);
+            border-radius: 20px;
+            position: relative;
+            animation: fillProgress 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        body.dark-theme .progress-fill {
+            background: linear-gradient(90deg, #0284c7, #00f2fe);
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.5);
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.45),
+                transparent
+            );
+            animation: shimmer 2s infinite;
+        }
+
+        .stages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 35px;
+            text-align: left;
+        }
+
+        .stage-box {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .stage-box:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-cyan);
+        }
+
+        .stage-icon {
+            color: var(--accent-cyan);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .stage-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary-navy);
+            margin-bottom: 4px;
+        }
+
+        .stage-status {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .btn-primary-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 26px;
+            background: var(--accent-cyan);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: var(--glow-shadow);
+        }
+
+        body.dark-theme .btn-primary-action {
+            color: #070d19;
+        }
+
+        .btn-secondary-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: var(--bg-light);
+            color: var(--primary-navy);
+            border: 1px solid var(--border-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-action:hover,
+        .btn-secondary-action:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-cyan);
+        }
+
+        /* === KEYFRAMES === */
+        @keyframes envelopeFlyToInbox {
+            0% {
+                left: 0%;
+                transform: translate(-10%, -50%) scale(0.9) rotate(-8deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+                transform: translate(10%, -62%) scale(1) rotate(-4deg);
+            }
+            50% {
+                transform: translate(48%, -78%) scale(1.06) rotate(4deg);
+                opacity: 1;
+            }
+            82% {
+                left: calc(100% - 44px);
+                transform: translate(0%, -50%) scale(0.96) rotate(0deg);
+                opacity: 1;
+            }
+            92% {
+                left: calc(100% - 36px);
+                transform: translate(0%, -50%) scale(0.55) rotate(0deg);
+                opacity: 0;
+            }
+            100% {
+                left: calc(100% - 36px);
+                transform: translate(0%, -50%) scale(0.55);
+                opacity: 0;
+            }
+        }
+
+        @keyframes sparkTrail {
+            0% {
+                left: 0%;
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.85;
+            }
+            82% {
+                left: calc(100% - 56px);
+                opacity: 0.85;
+            }
+            100% {
+                left: calc(100% - 56px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes inboxReceivePulse {
+            0%, 75%, 100% {
+                transform: scale(1);
+                border-color: var(--border-color);
+            }
+            84% {
+                transform: scale(1.08);
+                border-color: var(--accent-cyan);
+            }
+        }
+
+        @keyframes badgePop {
+            0%, 76% {
+                transform: scale(0.4);
+                opacity: 0;
+            }
+            85% {
+                transform: scale(1.18);
+                opacity: 1;
+            }
+            95%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(2, 132, 199, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
+        }
+
+        @keyframes floatGlow {
+            from { transform: translate(-30px, -20px) scale(0.95); }
+            to { transform: translate(30px, 20px) scale(1.05); }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @keyframes fillProgress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .stages-grid { grid-template-columns: 1fr; }
+            .status-card { padding: 35px 20px; }
+            .status-title { font-size: 1.5rem; }
+            .mail-scene { padding: 0 8px; }
+            .endpoint-node { width: 56px; height: 56px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo-area">
+                <img src="https://en.ajsp.uz/images/logo.svg" alt="AJSP Logo" style="height: 42px; width: auto;">
+                <div>
+                    <div class="brand-title">Academic Journal</div>
+                    <div class="brand-subtitle">Science &amp; Progress</div>
+                </div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="authors.html">For Authors</a></li>
+                    <li><a href="archive.html">Archive</a></li>
+                    <li><a href="payment.html">Payment</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="confirmation-wrapper">
+        <div class="bg-ambient-glow"></div>
+
+        <div class="card status-card">
+            <div class="status-badge">
+                <span class="pulse-dot"></span>
+                DELIVERED TO EDITORIAL INBOX
+            </div>
+
+            <!-- Mail Flight & Inbox Arrival Animation -->
+            <div class="mail-scene" aria-hidden="true">
+                <div class="endpoint-node">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span class="endpoint-label">Author</span>
+                </div>
+
+                <div class="flight-track">
+                    <div class="flight-spark"></div>
+                    <div class="flying-envelope">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </div>
+                </div>
+
+                <div class="endpoint-node inbox-node">
+                    <div class="inbox-badge-pop"><i class="fa-solid fa-check"></i></div>
+                    <i class="fa-solid fa-inbox"></i>
+                    <span class="endpoint-label">Inbox</span>
+                </div>
+            </div>
+
+            <h1 class="status-title">Thank You for Your Submission</h1>
+            <p class="status-desc">
+                Your manuscript has been delivered to the editorial inbox of
+                <strong>Academic Journal of Science and Progress</strong> (ISSN: 3162-1732).
+                Our editorial team will review your submission and reply to your email.
+            </p>
+
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span>Inbox delivery status</span>
+                    <span>100%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="stages-grid">
+                <div class="stage-box">
+                    <div class="stage-icon"><i class="fa-solid fa-envelope-circle-check"></i></div>
+                    <div class="stage-title">Delivered to Inbox</div>
+                    <div class="stage-status">Received by editorial office</div>
+                </div>
+                <div class="stage-box">
+                    <div class="stage-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                    <div class="stage-title">Peer Review</div>
+                    <div class="stage-status">Double-blind evaluation</div>
+                </div>
+                <div class="stage-box">
+                    <div class="stage-icon"><i class="fa-solid fa-reply"></i></div>
+                    <div class="stage-title">Editorial Reply</div>
+                    <div class="stage-status">Sent to your email</div>
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <a href="authors.html" class="btn-primary-action">
+                    <i class="fa-solid fa-file-pen"></i> Back to Authors Page
+                </a>
+                <a href="/" class="btn-secondary-action">
+                    <i class="fa-solid fa-house"></i> Return Home
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>&copy; 2026 Academic Journal of Science and Progress. All rights reserved.</footer>
+
+    <script src="theme.js"></script>
+</body>
+</html>
