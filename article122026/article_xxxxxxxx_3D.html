@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://en.ajsp.uz/article112026/article_xxxxxxxx_3D">
+    <title>Article Under Review | Academic Journal</title>
+    <!-- Мета-теги для скрипта автоматизации -->
+    <meta name="article-date" content="2026-11-17">
+    <meta name="article-issue" content="2026-yil, 10-son">
+    <meta name="article-doi" content="10.5281/ajsp.2026.1001">
+    <meta name="article-authors" content="Ikramov Nodir Dilmuratovich">	
+    <!-- favicon.ico -->
+    <link rel="icon" type="image/x-icon" href="https://en.ajsp.uz/images/favicon.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="https://en.ajsp.uz/images/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://en.ajsp.uz/css/all.min.css">
+    <link rel="stylesheet" href="https://en.ajsp.uz/style.css">
+    <style>
+        /* === High tech animation === */
+        .hitech-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 62vh;
+            padding: 24px 0;
+            position: relative;
+        }
+
+        .hitech-card {
+            max-width: 780px;
+            width: 100%;
+            position: relative;
+            padding: 52px 44px;
+            border-radius: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--glow-shadow), inset 0 0 32px rgba(2, 132, 199, 0.04);
+            overflow: hidden;
+            text-align: center;
+            backdrop-filter: blur(16px);
+        }
+
+        body.dark-theme .hitech-card {
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.12), inset 0 0 35px rgba(0, 242, 254, 0.05);
+        }
+
+        /* Фоновая кибер-сетка */
+        .hitech-grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
+            background-size: 28px 28px;
+            mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body.dark-theme .hitech-grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(0, 242, 254, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 242, 254, 0.07) 1px, transparent 1px);
+        }
+
+        /* Сканирующий луч */
+        .scan-beam {
+            position: absolute;
+            top: -20%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            box-shadow: 0 0 14px var(--accent-cyan);
+            opacity: 0.55;
+            animation: scanVertical 4.5s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* frame */
+        .hud-corner {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-color: var(--accent-cyan);
+            border-style: solid;
+            opacity: 0.75;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .hud-tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
+        .hud-tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; }
+        .hud-bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; }
+        .hud-br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }
+
+        .hitech-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Верхний системный бейдж */
+        .sys-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            padding: 5px 14px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            background: rgba(2, 132, 199, 0.06);
+            margin-bottom: 26px;
+        }
+
+        .sys-pulse {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 8px var(--accent-cyan);
+            animation: sysPulse 1.5s infinite;
+        }
+
+        /* Футуристичный радар-индикатор */
+        .cyber-loader {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cyber-ring-outer {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px dashed var(--accent-cyan);
+            opacity: 0.45;
+            animation: spinSlow 12s linear infinite;
+        }
+
+        .cyber-ring-inner {
+            position: absolute;
+            inset: 10px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: var(--accent-cyan);
+            border-bottom-color: var(--accent-cyan);
+            animation: spinReverse 3s linear infinite;
+        }
+
+        .cyber-core {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            color: var(--accent-cyan);
+            box-shadow: 0 0 18px rgba(2, 132, 199, 0.25);
+        }
+
+        /* === flying title === */
+        .flying-title-box {
+            min-height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            perspective: 800px;
+        }
+
+        .flying-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--primary-navy);
+            text-shadow: 0 0 18px rgba(2, 132, 199, 0.15);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0 0.28em;
+        }
+
+        body.dark-theme .flying-title {
+            text-shadow: 0 0 18px rgba(0, 242, 254, 0.25);
+        }
+
+        .word-wrap {
+            display: inline-flex;
+            white-space: nowrap;
+        }
+
+        .fly-char {
+            display: inline-block;
+            opacity: 0;
+            transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) rotate(var(--rot, 0deg)) scale(1.6);
+            filter: blur(6px);
+            transition:
+                transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.65s ease-out,
+                filter 0.75s ease-out;
+            will-change: transform, opacity, filter;
+        }
+
+        .fly-char.landed {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+            filter: blur(0px);
+        }
+
+        .hitech-subtext {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            max-width: 540px;
+            margin: 0 auto 30px;
+        }
+
+        /* terminal bar */
+        .terminal-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: var(--text-dark);
+        }
+
+        .terminal-bar span.hl {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        @keyframes scanVertical {
+            0% { top: -5%; opacity: 0; }
+            15% { opacity: 0.65; }
+            85% { opacity: 0.65; }
+            100% { top: 105%; opacity: 0; }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        @keyframes sysPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        @media (max-width: 768px) {
+            .hitech-card { padding: 38px 20px; }
+            .flying-title { font-size: 1.35rem; }
+            .flying-title-box { min-height: 96px; }
+            .terminal-bar { font-size: 0.74rem; padding: 8px 12px; flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo-area">
+                <img src="https://ajsp.uz/images/logo.svg" alt="AJSP Logo" style="height: 42px; width: auto;">
+                <div>
+                    <div class="brand-title">Academic Journal</div>
+                    <div class="brand-subtitle">Science & Progress</div>
+                </div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="https://en.ajsp.uz/about.html">About Journal</a></li>
+                    <li><a href="https://en.ajsp.uz/authors.html">For Authors</a></li>
+                    <li><a href="https://en.ajsp.uz/archive.html" class="active">Archive</a></li>
+                    <li><a href="https://en.ajsp.uz/payment.html">Payment</a></li>
+                    <li><a href="https://en.ajsp.uz/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container" style="grid-template-columns: 1fr;">
+        <main>
+            <div class="hitech-wrapper">
+                <div class="hitech-card">
+                    <div class="hitech-grid-bg"></div>
+                    <div class="scan-beam"></div>
+                    <div class="hud-corner hud-tl"></div>
+                    <div class="hud-corner hud-tr"></div>
+                    <div class="hud-corner hud-bl"></div>
+                    <div class="hud-corner hud-br"></div>
+
+                    <div class="hitech-content">
+                        <div class="sys-badge">
+                            <span class="sys-pulse"></span>
+                            STATUS // PEER REVIEW PROTOCOL
+                        </div>
+
+                        <div class="cyber-loader">
+                            <div class="cyber-ring-outer"></div>
+                            <div class="cyber-ring-inner"></div>
+                            <div class="cyber-core">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                        </div>
+
+                        <div class="flying-title-box">
+                            <h1 class="flying-title" id="flying-title"></h1>
+                        </div>
+
+                        <p class="hitech-subtext">
+                            The manuscript is currently undergoing editorial verification and independent peer review. Digital publication and DOI indexing will follow upon approval.
+                        </p>
+
+                        <div class="terminal-bar">
+                            <span>STAGE: <span class="hl">EVALUATION</span></span>
+                            <span>|</span>
+                            <span>ISSN: <span class="hl">3162-1732</span></span>
+                            <span>|</span>
+                            <span>QUEUE: <span class="hl">ACTIVE</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>&copy; 2026 Academic Journal of Science and Progress. All rights reserved.</footer>
+
+    <script src="theme.js"></script>
+    <script>
+        // flying words effect
+        document.addEventListener("DOMContentLoaded", function() {
+            const phrase = "The article is under review and will be published soon";
+            const container = document.getElementById("flying-title");
+            const words = phrase.split(" ");
+            const chars = [];
+
+            words.forEach((word) => {
+                const wordSpan = document.createElement("span");
+                wordSpan.className = "word-wrap";
+
+                for (const ch of word) {
+                    const charSpan = document.createElement("span");
+                    charSpan.className = "fly-char";
+                    charSpan.textContent = ch;
+
+                    // Случайная точка старта (слева, справа, сверху, снизу)
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = 120 + Math.random() * 180;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance;
+                    const rot = (Math.random() - 0.5) * 90;
+
+                    charSpan.style.setProperty("--tx", `${tx.toFixed(1)}px`);
+                    charSpan.style.setProperty("--ty", `${ty.toFixed(1)}px`);
+                    charSpan.style.setProperty("--rot", `${rot.toFixed(1)}deg`);
+
+                    wordSpan.appendChild(charSpan);
+                    chars.push(charSpan);
+                }
+
+                container.appendChild(wordSpan);
+            });
+
+            function playFlightAnimation() {
+                // Сброс в исходное разбросанное состояние
+                chars.forEach((el) => {
+                    el.classList.remove("landed");
+                });
+
+                // Плавный прилёт букв по очереди
+                chars.forEach((el, idx) => {
+                    setTimeout(() => {
+                        el.classList.add("landed");
+                    }, 80 + idx * 35);
+                });
+            }
+
+            // Первый запуск сразу после загрузки
+            setTimeout(playFlightAnimation, 150);
+
+            // Повтор анимации каждые 8 секунд
+            setInterval(playFlightAnimation, 8000);
+        });
+
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href);
+            alert("Maqola havolasi nusxalandi!");
+        }
+    </script>
+    <!-- Скрипт просмотров Supabase -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const path = window.location.pathname;
+            const articleId = path.substring(path.lastIndexOf('/') + 1).replace('.html', '') || 'index';
+
+            const SUPABASE_URL = "https://tabujqjxxxdlkvlgbxqt.supabase.co";
+            const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JnNTmBzndZ5C9TQ2JpWA_w_P6YgOCQl"; // Вставь сюда свой ключ (sb_publishable_...)
+
+            fetch(`${SUPABASE_URL}/rest/v1/rpc/increment_view`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'apikey': SUPABASE_PUBLISHABLE_KEY,
+                    'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+                },
+                body: JSON.stringify({ target_article_id: articleId })
+            })
+            .then(response => response.json())
+            .then(views => {
+                const viewCountEl = document.getElementById('view-count');
+                if (viewCountEl && views !== undefined) {
+                    viewCountEl.textContent = views;
+                }
+            })
+            .catch(error => {
+                console.error('Ошибка при обновлении просмотров:', error);
+            });
+        });
+    </script>
+</body>
+</html>
