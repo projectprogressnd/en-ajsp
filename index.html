@@ -23,6 +23,9 @@
 	<!-- favicon.ico / -->
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico">
+	<link rel="icon" type="image/png" sizes="48x48" href="images/favicon48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="images/favicon192.png">
 	<!-- googlefonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 	<!-- styles -->
@@ -96,6 +99,39 @@
         }
     </style>
 	<!-- End of indexing styles -->
+	<!-- Start JSON-LD Organization, Periodical -->
+	<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://en.ajsp.uz/#organization",
+          "name": "Academic Journal of Science and Progress",
+          "alternateName": "AJSP.uz",
+          "url": "https://en.ajsp.uz/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://en.ajsp.uz/images/favicon192.png",
+            "width": 192,
+            "height": 192
+          }
+        },
+        {
+          "@type": "Periodical",
+          "@id": "https://en.ajsp.uz/#periodical",
+          "name": "Academic Journal of Science and Progress",
+          "alternateName": "AJSP.uz",
+          "issn": "3162-1732",
+          "url": "https://en.ajsp.uz/",
+          "publisher": {
+            "@id": "https://en.ajsp.uz/#organization"
+          }
+        }
+      ]
+    }
+    </script>
+	<!-- End JSON-LD Organization, Periodical -->
 </head>
 <body>
     <header>
